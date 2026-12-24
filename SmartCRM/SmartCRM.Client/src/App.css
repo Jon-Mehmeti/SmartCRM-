@@ -1,0 +1,523 @@
+
+:root {
+  --navy: #172b4d;
+  --blue: #3368e8;
+  --line: #e8ecf1;
+  --canvas: #f5f7fb;
+  --muted: #788493;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #17212f;
+  background: var(--canvas);
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Struktura kryesore */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Menuja anësore */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  padding: 27px 16px 18px;
+  background: var(--navy);
+  color: white;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px 38px;
+}
+
+.brand-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: #527df1;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.sidebar-brand h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.sidebar-brand span {
+  color: #91a1bb;
+  font-size: 10px;
+}
+
+.menu-heading {
+  padding: 0 12px 12px;
+  color: #91a1bb;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.sidebar-menu {
+  display: grid;
+  gap: 5px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 9px;
+  color: #c2ccdc;
+  background: transparent;
+  text-decoration: none;
+  font-size: 13px;
+  text-align: left;
+}
+
+.menu-item:hover {
+  color: white;
+  background: #23395d;
+}
+
+.menu-item.active {
+  color: white;
+  background: #2e4770;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px 7px 0;
+  border-top: 1px solid #ffffff1a;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #45618e;
+}
+
+.profile-card strong,
+.profile-card span {
+  display: block;
+  font-size: 11px;
+}
+
+.profile-card span {
+  margin-top: 3px;
+  color: #98a9c2;
+}
+
+/* Përmbajtja e faqeve */
+
+.dashboard-content {
+  width: calc(100% - 248px);
+  margin-left: 248px;
+  padding: 35px 38px 55px;
+}
+
+.page-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.breadcrumb {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.page-header h1 {
+  margin: 0 0 6px;
+  font-size: 29px;
+}
+
+.page-description {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.primary-button {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  background: var(--blue);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.primary-button:hover {
+  background: #2454ce;
+}
+
+/* Statistikat */
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat-card, .panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+
+.stat-card {
+  min-height: 119px;
+  padding: 18px;
+}
+
+.stat-card-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stat-icon {
+  color: var(--blue);
+  background: #edf2ff;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.stat-card h2 {
+  margin: 14px 0 0;
+  font-size: 26px;
+}
+
+.stat-card p {
+  color: #99a2ae;
+  font-size: 10px;
+}
+
+/* Paneli dhe aktivitetet */
+
+.dashboard-panels {
+  display: grid;
+  grid-template-columns: 1.65fr 0.85fr;
+  gap: 16px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 19px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.panel-heading h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.panel-heading p {
+  color: #9aa4b1;
+  font-size: 10px;
+}
+
+.empty-state {
+  display: grid;
+  gap: 6px;
+  place-items: center;
+  padding: 34px 15px;
+  color: #9aa4b1;
+  text-align: center;
+  font-size: 11px;
+}
+
+.empty-state strong {
+  color: #556274;
+}
+
+.error-state {
+  color: #b94b4b;
+}
+
+.task-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 25px;
+}
+
+.task-summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f7f9fc;
+  color: #64748b;
+}
+
+.task-summary-item strong {
+  color: var(--navy);
+  font-size: 22px;
+}
+
+/* Tabelat */
+
+.data-panel {
+  overflow: hidden;
+}
+
+.search-input {
+  width: 250px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--blue);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  padding: 13px 15px;
+  color: #99a4b2;
+  background: #fbfcfe;
+  font-size: 10px;
+}
+
+td {
+  padding: 13px 15px;
+  border-top: 1px solid #f0f2f5;
+  color: #536071;
+  font-size: 11px;
+}
+
+tbody tr:hover {
+  background: #fafbfe;
+}
+
+/* Formularët */
+
+.business-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 22px;
+}
+
+.form-group {
+  display: grid;
+  gap: 7px;
+}
+
+.form-group label {
+  color: #536071;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--blue);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  grid-column: 1 / -1;
+}
+
+.secondary-button {
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: #536071;
+}
+
+.business-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.edit-button,
+.delete-button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.edit-button {
+  color: #3368e8;
+  background: #edf2ff;
+}
+
+.delete-button {
+  color: #d04444;
+  background: #fff0f0;
+}
+
+.form-message {
+  margin: 0 22px 15px;
+  padding: 11px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.form-message.success {
+  color: #18794e;
+  background: #eaf8f0;
+}
+
+.form-message.error {
+  color: #b42318;
+  background: #fff0ef;
+}
+
+/* Pamja në ekrane më të vogla */
+
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 215px;
+  }
+
+  .dashboard-content {
+    width: calc(100% - 215px);
+    margin-left: 215px;
+    padding: 25px;
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    position: sticky;
+    width: 100%;
+    height: auto;
+    padding: 11px 13px;
+  }
+
+  .sidebar-brand {
+    padding: 0 4px 10px;
+  }
+
+  .sidebar-section {
+    overflow-x: auto;
+  }
+
+  .sidebar-menu {
+    display: flex;
+    width: max-content;
+  }
+
+  .menu-heading,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .dashboard-content {
+    width: 100%;
+    margin: 0;
+    padding: 24px 15px 40px;
+  }
+
+  .statistics-grid,
+  .dashboard-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .business-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    grid-column: auto;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}

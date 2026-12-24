@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+.vs/
+.idea/
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+*.user
+*.suo
+*.log

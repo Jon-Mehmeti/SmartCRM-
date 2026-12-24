@@ -1,0 +1,82 @@
+
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>SmartCRM | Paneli</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="SmartCRM, faqja kryesore">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">smart<span>crm</span></span>
+      </a>
+
+      <div class="nav-caption">MENAXHIMI</div>
+      <nav class="main-nav" aria-label="Navigimi kryesor">
+        <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon">⌂</span> Përmbledhja</button>
+        <button class="nav-item" type="button" data-view="businesses"><span class="nav-icon">▦</span> Bizneset</button>
+        <button class="nav-item" type="button" data-view="contacts"><span class="nav-icon">♙</span> Kontaktet</button>
+        <button class="nav-item" type="button" data-view="activities"><span class="nav-icon">◷</span> Aktivitetet</button>
+        <button class="nav-item" type="button" data-view="grants"><span class="nav-icon">✳</span> Grantet</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-indicator"><span class="status-dot"></span><span id="connection-label">Po lidhet...</span></div>
+        <div class="profile">
+          <div class="avatar">SC</div>
+          <div><strong>Ekipi SmartCRM</strong><small>Paneli i punës</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>SmartCRM</span><span class="breadcrumb-divider">/</span><strong id="breadcrumb-current">Përmbledhja</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <span class="top-avatar">SC</span>
+        </div>
+      </header>
+
+      <section class="page">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PANELI I PUNËS</p>
+            <h1 id="page-title">Mirë se erdhe</h1>
+            <p class="page-subtitle" id="page-subtitle">Një pamje e qartë e marrëdhënieve dhe punëve të tua.</p>
+          </div>
+          <button id="add-button" class="button button-primary" type="button" hidden><span aria-hidden="true">＋</span> <span id="add-button-label">Shto</span></button>
+        </div>
+
+        <div id="notice" class="notice" role="alert" hidden></div>
+        <div id="content" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="record-dialog" class="record-dialog">
+    <form id="record-form" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">SMARTCRM</p>
+          <h2 id="dialog-title">Shto të dhëna</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Mbyll">×</button>
+      </div>
+      <div id="form-fields" class="form-fields"></div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" type="button" data-close-dialog>Anulo</button>
+        <button class="button button-primary" id="save-button" type="submit">Ruaj</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
